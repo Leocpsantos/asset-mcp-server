@@ -1,0 +1,23 @@
+[project]
+name = "asset-mcp-server"
+version = "0.1.0"
+description = "Read-only MCP server that lets an AI assistant query a fixed-asset inventory."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["mcp>=2.0", "pandas>=2.2", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "anyio>=4.0"]
+
+[project.scripts]
+asset-mcp = "asset_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
